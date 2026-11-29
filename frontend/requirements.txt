@@ -1,0 +1,9 @@
+# ==============================================================================
+# FRONTEND PYTHON DEPENDENCIES (AURORASTAY POLICY ASSISTANT UI)
+# Intentionally minimal—the Streamlit UI calls the Flask backend over HTTP,
+# so heavy embedding/vector packages (torch, faiss-cpu, sentence-transformers)
+# are excluded to keep image builds fast and lightweight.
+# ==============================================================================
+
+requests==2.34.2   # Sends POST requests to the backend `/v1/*` endpoints with timeout/error handling
+streamlit==1.64.0  # Renders the interactive web UI, input controls, answer view, and source expanders
