@@ -1,0 +1,20 @@
+# ==============================================================================
+# BACKEND PYTHON DEPENDENCIES (AURORASTAY POLICY RAG API)
+# Pinned versions ensure reproducible Docker / Space builds and consistent
+# serialization/deserialization behavior with the pre-built FAISS index.
+# ==============================================================================
+
+# --- Web Framework & WSGI Server ----------------------------------------------
+flask==3.1.3                  # REST API framework serving /health and /v1/* routes
+Werkzeug==3.1.8               # WSGI utility layer & HTTP handling underlying Flask
+requests==2.34.2              # HTTP client library (useful for health checks / outbound calls)
+gunicorn==26.2.0              # Production WSGI HTTP server for running the Flask app
+
+# --- LangChain Integrations & LLM Client ------------------------------------
+langchain-huggingface==1.2.2  # `HuggingFaceEmbeddings` integration for query/index embeddings
+langchain-community==0.4.2    # `FAISS` vectorstore wrapper (`FAISS.load_local`)
+langchain-openai==1.6.1       # `ChatOpenAI` client for grounded answer generation
+
+# --- Local Embeddings & Vector Similarity Search ------------------------------
+sentence-transformers==6.1.0  # Encodes queries using `HarishMaths/Hotel-Policy-Embedding`
+faiss-cpu==1.15.0             # CPU-based FAISS vector index search (no GPU required)
